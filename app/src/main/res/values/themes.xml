@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose drives the real theming; this XML theme just sets a no-action-bar
+         window before Compose draws. Edge-to-edge is enabled in MainActivity. -->
+    <style name="Theme.ChoistoPlayer" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Thème affiché par le système au lancement (avant que Compose ne dessine).
+         Bascule automatiquement vers Theme.ChoistoPlayer une fois l'activité prête. -->
+    <style name="Theme.ChoistoPlayer.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
+        <!-- Le système dessine lui-même le badge rond à la bonne taille (couleur sombre de
+             l'icône). On ne dessine donc plus de cercle dans le vecteur : ça évite le liseré
+             violet entre notre cercle et le masque circulaire du système (l'« anneau » Pixel). -->
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.ChoistoPlayer</item>
+    </style>
+</resources>

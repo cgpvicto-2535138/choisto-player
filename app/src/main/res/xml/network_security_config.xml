@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Navidrome server URL is entered by the user at runtime, so the host is not known
+  at build time and a scoped per-host exception isn't possible. Cleartext (plain HTTP)
+  is therefore permitted globally to support servers exposed without TLS.
+
+  SECURITY NOTE: Subsonic token auth never sends the plaintext password, but over plain
+  HTTP the salt+token pair and audio traffic are visible to anyone on the path, and the
+  token does not expire — a captured token can be replayed indefinitely. Strongly prefer
+  putting Navidrome behind HTTPS (e.g. a reverse proxy with a Let's Encrypt certificate).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

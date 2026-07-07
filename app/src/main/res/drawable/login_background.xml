@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fond décoratif de l'écran de connexion : dégradé violet profond avec
+  plusieurs halos colorés ("aurora") pour donner du relief sans fichier raster.
+  Vectoriel => net sur toutes les densités d'écran.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="1080"
+    android:viewportHeight="1920">
+
+    <!-- Couche de base : dégradé vertical violet sombre -->
+    <path android:pathData="M0,0 L1080,0 L1080,1920 L0,1920 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0" android:startY="0"
+                android:endX="1080" android:endY="1920">
+                <item android:offset="0.0" android:color="#FF241646" />
+                <item android:offset="0.55" android:color="#FF1A1030" />
+                <item android:offset="1.0" android:color="#FF0D0820" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Halo violet en haut à gauche -->
+    <path android:pathData="M0,0 L1080,0 L1080,1920 L0,1920 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="220" android:centerY="320"
+                android:gradientRadius="760">
+                <item android:offset="0.0" android:color="#807C4DFF" />
+                <item android:offset="1.0" android:color="#007C4DFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Halo rose/magenta en haut à droite -->
+    <path android:pathData="M0,0 L1080,0 L1080,1920 L0,1920 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="960" android:centerY="180"
+                android:gradientRadius="640">
+                <item android:offset="0.0" android:color="#66FF5EA8" />
+                <item android:offset="1.0" android:color="#00FF5EA8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Halo bleu indigo en bas -->
+    <path android:pathData="M0,0 L1080,0 L1080,1920 L0,1920 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="560" android:centerY="1680"
+                android:gradientRadius="900">
+                <item android:offset="0.0" android:color="#664361EE" />
+                <item android:offset="1.0" android:color="#004361EE" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>
